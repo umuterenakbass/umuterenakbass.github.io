@@ -14,6 +14,7 @@
       'nav.projects': 'Projeler',
       'nav.contact': 'İletişim',
 
+      'hero.kicker': '// portfolyo v2.0',
       'hero.hi': 'Merhaba, ben',
       'hero.lead': 'Bilgisayar mühendisliği son sınıf öğrencisiyim. Modern web ve yapay zekâ odaklı projeler geliştiriyorum. Bu sitede hedeflerimi, yetkinliklerimi ve detaylı proje anlatımlarımı bulabilirsiniz.',
       'hero.cta.projects': 'Projelerimi Gör',
@@ -41,8 +42,11 @@
 
       'contact.h2': 'İletişim',
       'contact.p': 'Proje veya iş birliği için benimle iletişime geçebilirsiniz.',
+      'cta.kicker': 'Bir fikrin mi var?',
+      'cta.talk': 'Birlikte çalışalım',
       'cv.download': "CV'yi İndir",
       'footer.rights': 'Tüm hakları saklıdır.',
+      'footer.built': 'HTML, CSS, JS & Three.js ile el yapımı ✨',
       'footer.back': 'Yukarı çık ↑',
 
       'btn.details': 'Detayları Gör',
@@ -54,6 +58,11 @@
       'modal.titlePlaceholder': 'Proje Başlığı',
       'modal.descPlaceholder': 'Proje açıklaması burada.',
       'chart.metrics': 'Metrikler',
+      'case.kicker': '// proje detayı',
+      'case.about': 'Proje Hakkında',
+      'case.metrics': 'Metrikler',
+      'case.prev': 'Önceki Proje',
+      'case.next': 'Sonraki Proje',
     },
     en: {
       'brand.subtitle': 'Computer Engineering Student',
@@ -62,6 +71,7 @@
       'nav.projects': 'Projects',
       'nav.contact': 'Contact',
 
+      'hero.kicker': '// portfolio v2.0',
       'hero.hi': "Hi, I'm",
       'hero.lead': 'I am a senior computer engineering student. I build modern web and AI‑focused projects. Here you can find my goals, skills, and detailed project write‑ups.',
       'hero.cta.projects': 'View Projects',
@@ -89,8 +99,11 @@
 
       'contact.h2': 'Contact',
       'contact.p': 'Feel free to reach out for projects or collaboration.',
+      'cta.kicker': 'Got an idea in mind?',
+      'cta.talk': "Let's work together",
       'cv.download': 'Download CV',
       'footer.rights': 'All rights reserved.',
+      'footer.built': 'Handcrafted with HTML, CSS, JS & Three.js ✨',
       'footer.back': 'Back to top ↑',
 
       'btn.details': 'View Details',
@@ -102,6 +115,11 @@
       'modal.titlePlaceholder': 'Project Title',
       'modal.descPlaceholder': 'Project description goes here.',
       'chart.metrics': 'Metrics',
+      'case.kicker': '// case study',
+      'case.about': 'About the Project',
+      'case.metrics': 'Metrics',
+      'case.prev': 'Previous Project',
+      'case.next': 'Next Project',
     }
   };
   function t(key){
@@ -124,6 +142,8 @@
     if(lt) lt.textContent = currentLang.toUpperCase();
     // Update dynamic content that depends on language
     initProjects();
+    // Notify effects (typing animation etc.)
+    window.dispatchEvent(new CustomEvent('app:langchange', {detail:{lang: currentLang}}));
   }
   function toggleLanguage(){ setLanguage(currentLang === 'tr' ? 'en' : 'tr'); }
 
@@ -133,6 +153,8 @@
     else root.classList.remove('light');
     try{localStorage.setItem('theme', t);}catch{}
     $('#themeToggle').textContent = root.classList.contains('light') ? '🌙' : '☀️';
+    // Notify 3D scene so material colors follow the theme
+    window.dispatchEvent(new CustomEvent('app:themechange', {detail:{theme: t}}));
   }
   function toggleTheme(){ setTheme(root.classList.contains('light') ? 'dark' : 'light'); }
 
@@ -233,6 +255,8 @@
   }
 
   let chart;
+  let allProjects = [];
+  let caseIndex = -1;
   function openModal(p){
     const dlg = $('#projectModal');
     const img = $('#modalImage');
@@ -242,6 +266,15 @@
     const tags = $('#modalTags');
     const links = $('#modalLinks');
     const chartBox = $('.chart-box');
+
+  // Case study index + ghost background title
+  caseIndex = allProjects.findIndex(x=> x.id === p.id);
+  const idxEl = $('#caseIdx');
+  if(idxEl && allProjects.length){
+    idxEl.textContent = String(caseIndex + 1).padStart(2, '0') + ' / ' + String(allProjects.length).padStart(2, '0');
+  }
+  const ghost = $('#caseGhost');
+  if(ghost) ghost.textContent = localizeField(p.title) || '';
 
   title.textContent = localizeField(p.title) || t('modal.titlePlaceholder');
   desc.textContent = localizeField(p.description) || localizeField(p.summary) || t('modal.descPlaceholder');
@@ -284,21 +317,38 @@
 
       chart = new Chart(ctx, {
         type: 'bar',
-        data: { labels, datasets: [{ label: t('chart.metrics'), data, backgroundColor: 'rgba(100, 149, 237, 0.6)'}] },
+        data: { labels, datasets: [{ label: t('chart.metrics'), data, backgroundColor: 'rgba(122, 162, 255, 0.55)', hoverBackgroundColor: 'rgba(192, 132, 252, 0.75)', borderRadius: 8, borderSkipped: false }] },
         options: { responsive: true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks}} }
       });
     } else {
       chartBox.style.display = 'none';
     }
 
-    if(typeof dlg.showModal === 'function') dlg.showModal();
-    else dlg.setAttribute('open','');
+    if(typeof dlg.showModal === 'function'){
+      if(!dlg.open) dlg.showModal();
+    } else dlg.setAttribute('open','');
+    dlg.scrollTop = 0; $('.modal-card.case')?.scrollTo?.(0, 0);
+    // Freeze page smooth-scroll behind the fullscreen case study
+    try{ window.__lenis?.stop(); }catch{}
+    // Staggered entrance for the case study content
+    if(window.gsap && !document.documentElement.classList.contains('motion-off')){
+      gsap.fromTo('#projectModal .case-inner > *',
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, stagger: .09, duration: .55, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' });
+    }
   }
 
   function closeModal(){
     const dlg = $('#projectModal');
     if(chart){ chart.destroy(); chart = null; }
+    try{ window.__lenis?.start(); }catch{}
     dlg?.close?.();
+  }
+
+  function stepCase(dir){
+    if(!allProjects.length || caseIndex < 0) return;
+    const n = allProjects.length;
+    openModal(allProjects[(caseIndex + dir + n) % n]);
   }
 
   function initModal(){
@@ -307,14 +357,26 @@
       closeBtn.addEventListener('click', closeModal);
       closeBtn.setAttribute('aria-label', t('modal.close'));
     }
-    $('#projectModal .modal-backdrop')?.addEventListener('click', closeModal);
-    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeModal(); }});
+    $('#casePrev')?.addEventListener('click', ()=> stepCase(-1));
+    $('#caseNext')?.addEventListener('click', ()=> stepCase(1));
+    const dlg = $('#projectModal');
+    // Native Esc close fires 'close' directly — clean up there too
+    dlg?.addEventListener('close', ()=>{
+      if(chart){ chart.destroy(); chart = null; }
+      try{ window.__lenis?.start(); }catch{}
+    });
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape'){ closeModal(); }
+      if(dlg?.open && e.key==='ArrowRight'){ stepCase(1); }
+      if(dlg?.open && e.key==='ArrowLeft'){ stepCase(-1); }
+    });
   }
 
   async function initProjects(){
     const grid = $('#projectGrid');
     grid.innerHTML = '';
     const projects = await loadProjects();
+    allProjects = projects;
     if(!projects.length){
       grid.innerHTML = `<p class="muted">${currentLang==='tr'?'Henüz proje eklenmedi.':'No projects yet.'}</p>`;
       return;

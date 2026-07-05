@@ -1,21 +1,49 @@
-
 <!doctype html>
 <html lang="tr">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Portfolyo | Bilgisayar Mühendisi</title>
+		<title>Umut Eren Akbaş | Full-Stack & AI Developer</title>
 		<meta name="description" content="Bilgisayar mühendisliği son sınıf öğrencisi için proje odaklı portfolyo: projeler, hedefler, yetkinlikler ve iletişim." />
 		<meta name="color-scheme" content="light dark" />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="css/style.css" />
 		<!-- Chart.js for simple visualizations -->
 		<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 		<script src="js/main.js" defer></script>
+		<!-- Motion stack: GSAP + ScrollTrigger + Lenis -->
+		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+		<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+		<script src="js/effects.js" defer></script>
+		<script type="importmap">
+			{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+		</script>
+		<script type="module" src="js/scene3d.js"></script>
 	</head>
 	<body>
+		<!-- Colorful intro preloader -->
+		<div id="preloader" aria-hidden="true">
+			<div class="pre-inner">
+				<div class="pre-name" id="preName">UMUT EREN AKBAŞ</div>
+				<div class="pre-tag">full-stack &amp; ai developer</div>
+				<div class="pre-bar"><span></span></div>
+			</div>
+			<div class="pre-count">0%</div>
+		</div>
+
+		<!-- 3D background canvas -->
+		<canvas id="bg3d" aria-hidden="true"></canvas>
+
+		<!-- Scroll progress -->
+		<div id="scrollProgress" aria-hidden="true"></div>
+
+		<!-- Custom cursor (desktop only) -->
+		<div class="cursor-dot" aria-hidden="true"></div>
+		<div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+
 		<header class="site-header" id="top">
 			<div class="container header-inner">
 				<a class="brand" href="#top" aria-label="Ana sayfa">
@@ -25,116 +53,142 @@
 						<small data-i18n="brand.subtitle">Bilgisayar Mühendisi Adayı</small>
 					</span>
 				</a>
-				<nav class="site-nav" aria-label="Birincil">
-					<button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">
-						<span class="sr-only">Menüyü Aç/Kapat</span>
-						☰
-					</button>
-					<ul id="nav-list">
-						<li><a href="#about" data-i18n="nav.about">Hakkımda</a></li>
-						<li><a href="#skills" data-i18n="nav.skills">Yetenekler</a></li>
-						<li><a href="#projects" data-i18n="nav.projects">Projeler</a></li>
-						<li><a href="#contact" data-i18n="nav.contact">İletişim</a></li>
-					</ul>
-				</nav>
 				<div class="header-actions">
 					<button class="theme-toggle" id="themeToggle" aria-label="Tema Değiştir">🌙</button>
 					<button class="theme-toggle" id="langToggle" aria-label="Dili Değiştir">TR</button>
+					<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay" aria-label="Menü">
+						<span></span><span></span>
+					</button>
 				</div>
 			</div>
 		</header>
+
+		<!-- Fullscreen menu overlay -->
+		<div id="menuOverlay" class="menu-overlay" aria-hidden="true">
+			<nav aria-label="Birincil">
+				<ul id="nav-list">
+					<li><a href="#about"><span class="m-idx">01</span><span data-i18n="nav.about">Hakkımda</span></a></li>
+					<li><a href="#skills"><span class="m-idx">02</span><span data-i18n="nav.skills">Yetenekler</span></a></li>
+					<li><a href="#projects"><span class="m-idx">03</span><span data-i18n="nav.projects">Projeler</span></a></li>
+					<li><a href="#contact"><span class="m-idx">04</span><span data-i18n="nav.contact">İletişim</span></a></li>
+				</ul>
+			</nav>
+			<div class="menu-foot">
+				<a href="mailto:umuterenakbass@gmail.com">umuterenakbass@gmail.com</a>
+				<div class="menu-social">
+					<a href="https://github.com/umuterenakbass" target="_blank" rel="noopener">GitHub</a>
+					<a href="https://www.linkedin.com/in/umut-eren-akbaş-aba8a227a/" target="_blank" rel="noopener">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Film grain texture -->
+		<div class="grain" aria-hidden="true"></div>
 
 		<main>
 			<!-- Hero -->
 			<section class="section hero" id="hero">
 				<div class="container grid-2">
-					<div>
-						<h1><span data-i18n="hero.hi">Merhaba, ben</span> <span class="accent">Umut Eren Akbaş</span></h1>
+					<div class="hero-copy">
+						<p class="hero-kicker" data-i18n="hero.kicker">// portfolio v2.0</p>
+						<h1 class="hero-title"><span class="line"><span class="line-inner" data-i18n="hero.hi">Merhaba, ben</span></span><span class="line"><span class="line-inner gradient-text">Umut Eren Akbaş</span></span></h1>
+						<p class="typed-line" aria-live="polite"><span id="typedRole"></span><span class="type-caret" aria-hidden="true"></span></p>
 						<p class="lead" data-i18n="hero.lead">
 							Bilgisayar mühendisliği son sınıf öğrencisiyim. <strong>Modern web</strong> ve <strong>yapay zekâ</strong> odaklı projeler geliştiriyorum. Bu sitede hedeflerimi, yetkinliklerimi ve detaylı proje anlatımlarımı bulabilirsiniz.
 						</p>
 						<div class="cta">
-							<a class="btn primary" href="#projects" data-i18n="hero.cta.projects">Projelerimi Gör</a>
-							<a class="btn outline" href="#contact" data-i18n="hero.cta.contact">İletişime Geç</a>
+							<a class="btn primary magnetic" href="#projects" data-i18n="hero.cta.projects">Projelerimi Gör</a>
+							<a class="btn outline magnetic" href="#contact" data-i18n="hero.cta.contact">İletişime Geç</a>
 						</div>
 						<ul class="quick-facts">
 							<li data-i18n="hero.fact.goal">🚀 Hedef: Backend + AI ürün geliştirme</li>
 							<li data-i18n="hero.fact.interest">🎯 İlgi: MLOps, Bulut, Dağıtık Sistemler</li>
 						</ul>
 					</div>
-					<div class="hero-card">
-						<img src="assets/projects/project5/ss1.png" alt="Bitirme Projesi: Flappy Bird DQN ekran görüntüsü" class="hero-img"/>
+					<div class="hero-card terminal" id="heroTerminal">
+						<div class="term-bar">
+							<span class="t-dot red"></span>
+							<span class="t-dot yellow"></span>
+							<span class="t-dot green"></span>
+							<span class="term-title">umut@portfolio: ~/dev</span>
+						</div>
+						<pre class="term-body"><code id="termCode"></code><span class="term-cursor" aria-hidden="true">▌</span></pre>
 						<div class="hero-badges">
-							<span class="badge">JavaScript</span>
 							<span class="badge">Python</span>
-							<span class="badge">Docker</span>
-							<span class="badge">AWS</span>
+							<span class="badge">PyTorch</span>
+							<span class="badge">Flask</span>
+							<span class="badge">JavaScript</span>
 						</div>
 					</div>
 				</div>
+				<a class="scroll-hint" href="#about" aria-label="Aşağı kaydır"><span></span></a>
 			</section>
+
+			<!-- Infinite marquee: tech stack -->
+			<div class="marquee" aria-hidden="true" lang="en">
+				<div class="marquee-track">
+					<span>Python</span><span class="m-star">✦</span><span>PyTorch</span><span class="m-star">✦</span><span>Flask</span><span class="m-star">✦</span><span>JavaScript</span><span class="m-star">✦</span><span>scikit-learn</span><span class="m-star">✦</span><span>Pandas</span><span class="m-star">✦</span><span>Three.js</span><span class="m-star">✦</span><span>Docker</span><span class="m-star">✦</span>
+					<span>Python</span><span class="m-star">✦</span><span>PyTorch</span><span class="m-star">✦</span><span>Flask</span><span class="m-star">✦</span><span>JavaScript</span><span class="m-star">✦</span><span>scikit-learn</span><span class="m-star">✦</span><span>Pandas</span><span class="m-star">✦</span><span>Three.js</span><span class="m-star">✦</span><span>Docker</span><span class="m-star">✦</span>
+				</div>
+			</div>
 
 			<!-- About -->
 			<section class="section" id="about">
 				<div class="container">
-					<h2 data-i18n="about.h2">Hakkımda</h2>
-					<p data-i18n="about.p">Yazılım geliştirmeyi, özellikle problem çözme ve yaratıcı düşünme yönleriyle tutkuyla seviyorum. Takım çalışmasına uyum sağlayan, kod kalitesine ve dokümantasyona önem veren bir geliştiriciyim. Bitirme projemde, yapay zekanın kendi kendine öğrendiği bir Flappy Bird oyunu geliştiriyorum; bu süreç bana hem algoritma tasarımını hem de derin öğrenmenin gerçek dünya uygulamalarını deneyimleme fırsatı sunuyor. Yeni teknolojileri keşfetmek ve öğrendiklerimi projelere dönüştürmek motivasyonumun en büyük kaynağı.</p>
+					<div class="sec-head"><h2 class="reveal"><span class="sec-no">01.</span> <span data-i18n="about.h2">Hakkımda</span></h2></div>
+					<p class="story-text" id="storyText" data-i18n="about.p">Yazılım geliştirmeyi, özellikle problem çözme ve yaratıcı düşünme yönleriyle tutkuyla seviyorum. Takım çalışmasına uyum sağlayan, kod kalitesine ve dokümantasyona önem veren bir geliştiriciyim. Bitirme projemde, yapay zekanın kendi kendine öğrendiği bir Flappy Bird oyunu geliştiriyorum; bu süreç bana hem algoritma tasarımını hem de derin öğrenmenin gerçek dünya uygulamalarını deneyimleme fırsatı sunuyor. Yeni teknolojileri keşfetmek ve öğrendiklerimi projelere dönüştürmek motivasyonumun en büyük kaynağı.</p>
 					<div class="stats">
-						<div class="stat"><strong>10+</strong><span data-i18n="about.stat.projects">Proje</span></div>
-						<div class="stat"><strong>15</strong><span data-i18n="about.stat.published">Yayınlanan Repo</span></div>
-						<div class="stat"><strong>5k+</strong><span data-i18n="about.stat.loc">Kod Satırı</span></div>
+						<div class="stat reveal"><strong data-count="10" data-suffix="+">0+</strong><span data-i18n="about.stat.projects">Proje</span></div>
+						<div class="stat reveal"><strong data-count="15" data-suffix="">0</strong><span data-i18n="about.stat.published">Yayınlanan Repo</span></div>
+						<div class="stat reveal"><strong data-count="5" data-suffix="k+">0k+</strong><span data-i18n="about.stat.loc">Kod Satırı</span></div>
 					</div>
-					<div class="goals">
-						
-					</div>
-
 				</div>
 			</section>
 
 			<!-- Skills -->
 			<section class="section alt" id="skills">
 				<div class="container">
-					<h2 data-i18n="skills.h2">Yetenekler</h2>
+					<div class="sec-head"><h2 class="reveal"><span class="sec-no">02.</span> <span data-i18n="skills.h2">Yetenekler</span></h2></div>
 					<div class="skills-grid">
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Python (ML / Backend)</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="width: 85%"></span></div>
+							<div class="bar"><span style="--w: 85%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>PyTorch (DL)</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="width: 80%"></span></div>
+							<div class="bar"><span style="--w: 80%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>scikit‑learn</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="width: 75%"></span></div>
+							<div class="bar"><span style="--w: 75%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Pandas & NumPy</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="width: 85%"></span></div>
+							<div class="bar"><span style="--w: 85%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Flask (Web)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="width: 72%"></span></div>
+							<div class="bar"><span style="--w: 72%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>NLP (LSTM/BiLSTM/CNN)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="width: 70%"></span></div>
+							<div class="bar"><span style="--w: 70%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Reinforcement Learning (DQN)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="width: 68%"></span></div>
+							<div class="bar"><span style="--w: 68%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Web Scraping (BeautifulSoup)</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="width: 65%"></span></div>
+							<div class="bar"><span style="--w: 65%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Frontend (HTML/CSS/JS, Bootstrap)</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="width: 60%"></span></div>
+							<div class="bar"><span style="--w: 60%"></span></div>
 						</div>
-						<div class="skill">
+						<div class="skill reveal">
 							<div class="skill-head"><span>Pygame & Game AI</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="width: 60%"></span></div>
+							<div class="bar"><span style="--w: 60%"></span></div>
 						</div>
 					</div>
 				</div>
@@ -143,23 +197,55 @@
 			<!-- Projects -->
 			<section class="section" id="projects">
 				<div class="container">
-					<h2 data-i18n="projects.h2">Projeler</h2>
-					<p class="muted" data-i18n="projects.sub">Her kart tıklanınca özet, görseller, teknoloji etiketleri ve küçük bir grafik ile detaylar açılır.</p>
+					<div class="sec-head"><h2 class="reveal"><span class="sec-no">03.</span> <span data-i18n="projects.h2">Projeler</span></h2></div>
+					<p class="muted reveal" data-i18n="projects.sub">Her kart tıklanınca özet, görseller, teknoloji etiketleri ve küçük bir grafik ile detaylar açılır.</p>
 					<div id="projectGrid" class="project-grid" aria-live="polite"></div>
 				</div>
 			</section>
 
+			<!-- Infinite marquee: status (tilted) -->
+			<div class="marquee tilt reverse" aria-hidden="true" lang="en">
+				<div class="marquee-track">
+					<span>Open to Work</span><span class="m-star">✦</span><span>Backend</span><span class="m-star">✦</span><span>AI / ML</span><span class="m-star">✦</span><span>Full-Stack</span><span class="m-star">✦</span><span>MLOps</span><span class="m-star">✦</span><span>Cloud</span><span class="m-star">✦</span>
+					<span>Open to Work</span><span class="m-star">✦</span><span>Backend</span><span class="m-star">✦</span><span>AI / ML</span><span class="m-star">✦</span><span>Full-Stack</span><span class="m-star">✦</span><span>MLOps</span><span class="m-star">✦</span><span>Cloud</span><span class="m-star">✦</span>
+				</div>
+			</div>
+
 			<!-- Contact -->
 			<section class="section alt" id="contact">
 				<div class="container">
-					<h2 data-i18n="contact.h2">İletişim</h2>
-					<p data-i18n="contact.p">Proje veya iş birliği için benimle iletişime geçebilirsiniz.</p>
-						<ul class="contact-list">
-							<li>📧 <a href="mailto:umuterenakbass@gmail.com">umuterenakbass@gmail.com</a></li>
-							<li>🔗 <a href="https://github.com/umuterenakbass" target="_blank" rel="noopener">GitHub</a></li>
-							<li>🔗 <a href="https://www.linkedin.com/in/umut-eren-akbaş-aba8a227a/" target="_blank" rel="noopener">LinkedIn</a></li>
-							<li>📄 <a href="assets/cv.pdf" download data-i18n="cv.download">CV'yi İndir</a> <small class="muted"></small></li>
-						</ul>
+					<div class="sec-head"><h2 class="reveal"><span class="sec-no">04.</span> <span data-i18n="contact.h2">İletişim</span></h2></div>
+					<p class="reveal" data-i18n="contact.p">Proje veya iş birliği için benimle iletişime geçebilirsiniz.</p>
+					<div class="contact-grid">
+						<a class="contact-card reveal" href="mailto:umuterenakbass@gmail.com">
+							<span class="cc-icon">📧</span>
+							<strong>Email</strong>
+							<span class="cc-detail">umuterenakbass@gmail.com</span>
+						</a>
+						<a class="contact-card reveal" href="https://github.com/umuterenakbass" target="_blank" rel="noopener">
+							<span class="cc-icon">🐙</span>
+							<strong>GitHub</strong>
+							<span class="cc-detail">@umuterenakbass</span>
+						</a>
+						<a class="contact-card reveal" href="https://www.linkedin.com/in/umut-eren-akbaş-aba8a227a/" target="_blank" rel="noopener">
+							<span class="cc-icon">💼</span>
+							<strong>LinkedIn</strong>
+							<span class="cc-detail">umut-eren-akbaş</span>
+						</a>
+						<a class="contact-card reveal" href="assets/cv.pdf" download>
+							<span class="cc-icon">📄</span>
+							<strong data-i18n="cv.download">CV'yi İndir</strong>
+							<span class="cc-detail">PDF</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Mega CTA -->
+			<section class="section cta-section">
+				<div class="container">
+					<p class="cta-kicker reveal" data-i18n="cta.kicker">Bir fikrin mi var?</p>
+					<a class="mega-cta reveal" href="mailto:umuterenakbass@gmail.com"><span class="cta-txt" data-i18n="cta.talk">Birlikte çalışalım</span><span class="cta-arrow">↗</span></a>
 				</div>
 			</section>
 		</main>
@@ -167,28 +253,42 @@
 		<footer class="site-footer">
 			<div class="container footer-inner">
 				<p>© <span id="year"></span> Umut Eren Akbaş — <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></p>
+				<p class="footer-built" data-i18n="footer.built">HTML, CSS, JS &amp; Three.js ile el yapımı ✨</p>
 			</div>
 		</footer>
 
-		<!-- Project Modal -->
+		<button id="backToTop" aria-label="Yukarı çık">↑</button>
+
+		<!-- Project case study (fullscreen) -->
 		<dialog id="projectModal" class="modal">
-			<form method="dialog" class="modal-backdrop" aria-label="Kapat"></form>
-			<div class="modal-card" role="document" aria-labelledby="modalTitle">
+			<div class="modal-card case" role="document" aria-labelledby="modalTitle">
+				<div class="case-ghost" id="caseGhost" aria-hidden="true"></div>
 				<button class="modal-close" data-i18n-attr="aria-label" data-i18n="modal.close" aria-label="Kapat">×</button>
-				<div class="modal-body">
-					<div class="modal-media">
-						<img id="modalImage" src="assets/placeholder.svg" alt="Proje görseli" />
-						<div class="modal-thumbs" id="modalThumbs"></div>
-					</div>
-					<div class="modal-content">
-						<h3 id="modalTitle" data-i18n="modal.titlePlaceholder">Proje Başlığı</h3>
-						<p id="modalDesc" class="muted" data-i18n="modal.descPlaceholder">Proje açıklaması burada.</p>
+				<div class="case-inner">
+					<header class="case-head">
+						<p class="case-idx"><span id="caseIdx">01 / 05</span> <span class="case-kicker" data-i18n="case.kicker">// proje detayı</span></p>
+						<h3 id="modalTitle" class="case-title" data-i18n="modal.titlePlaceholder">Proje Başlığı</h3>
 						<div class="chip-list" id="modalTags"></div>
-						<div class="modal-links" id="modalLinks"></div>
-						<div class="chart-box">
-							<canvas id="modalChart" height="160" aria-label="Proje metrik grafiği"></canvas>
+					</header>
+					<div class="modal-body case-body">
+						<div class="modal-media">
+							<img id="modalImage" src="assets/placeholder.svg" alt="Proje görseli" />
+							<div class="modal-thumbs" id="modalThumbs"></div>
+						</div>
+						<div class="modal-content">
+							<h4 class="case-sub" data-i18n="case.about">Proje Hakkında</h4>
+							<p id="modalDesc" class="case-desc" data-i18n="modal.descPlaceholder">Proje açıklaması burada.</p>
+							<div class="modal-links" id="modalLinks"></div>
+							<h4 class="case-sub" data-i18n="case.metrics">Metrikler</h4>
+							<div class="chart-box">
+								<canvas id="modalChart" height="170" aria-label="Proje metrik grafiği"></canvas>
+							</div>
 						</div>
 					</div>
+					<footer class="case-nav">
+						<button class="btn outline" id="casePrev">← <span data-i18n="case.prev">Önceki Proje</span></button>
+						<button class="btn outline" id="caseNext"><span data-i18n="case.next">Sonraki Proje</span> →</button>
+					</footer>
 				</div>
 			</div>
 		</dialog>
@@ -294,4 +394,4 @@
 			}
 		</script>
 	</body>
-	</html>
+</html>
