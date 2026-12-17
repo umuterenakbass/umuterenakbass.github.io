@@ -1,397 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Umut Eren Akbaş | Full-Stack & AI Developer</title>
-		<meta name="description" content="Bilgisayar mühendisliği son sınıf öğrencisi için proje odaklı portfolyo: projeler, hedefler, yetkinlikler ve iletişim." />
-		<meta name="color-scheme" content="light dark" />
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-		<link rel="stylesheet" href="css/style.css" />
-		<!-- Chart.js for simple visualizations -->
-		<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-		<script src="js/main.js" defer></script>
-		<!-- Motion stack: GSAP + ScrollTrigger + Lenis -->
-		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-		<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
-		<script src="js/effects.js" defer></script>
-		<script type="importmap">
-			{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-		</script>
-		<script type="module" src="js/scene3d.js"></script>
-	</head>
-	<body>
-		<!-- Colorful intro preloader -->
-		<div id="preloader" aria-hidden="true">
-			<div class="pre-inner">
-				<div class="pre-name" id="preName">UMUT EREN AKBAŞ</div>
-				<div class="pre-tag">full-stack &amp; ai developer</div>
-				<div class="pre-bar"><span></span></div>
-			</div>
-			<div class="pre-count">0%</div>
-		</div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umut Eren Akbaş — Backend &amp; AI Developer</title>
+<meta name="description" content="Umut Eren Akbaş — kendi kendine öğrenen sistemler kuran backend ve yapay zekâ geliştirici. Pekiştirmeli öğrenme, NLP ve Flask projeleri.">
+<meta name="theme-color" content="#FF5A2C">
+<meta property="og:title" content="Umut Eren Akbaş — Backend & AI Developer">
+<meta property="og:description" content="Kendi kendine öğrenen sistemler kuran backend + yapay zekâ geliştirici.">
+<meta property="og:image" content="assets/img/project5-metrics.webp">
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#projects" data-i18n="skip">İçeriğe geç</a>
 
-		<!-- 3D background canvas -->
-		<canvas id="bg3d" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">umut eren akbaş</a>
+  <span class="open"><i></i><span data-i18n="open">işe alıma açık</span></span>
+  <nav class="links" id="links">
+    <a href="#projects" data-i18n="nav.projects">projeler</a>
+    <a href="#skills" data-i18n="nav.skills">yetenekler</a>
+    <a href="#about" data-i18n="nav.about">hakkımda</a>
+    <a href="#contact" data-i18n="nav.contact">iletişim</a>
+  </nav>
+  <button class="lang" id="lang" aria-label="Dil / Language">EN</button>
+  <a class="cv" href="assets/cv.pdf" target="_blank" rel="noopener">CV ↓</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links" data-i18n="menu">menü</button>
+</header>
 
-		<!-- Scroll progress -->
-		<div id="scrollProgress" aria-hidden="true"></div>
+<main id="top">
+  <section class="hero">
+    <div class="stage" id="stage">
+      <canvas id="game" aria-label="Flappy Bird oynayan öğrenen ajan animasyonu" role="img"></canvas>
+      <div class="hud" id="hud" aria-hidden="true"></div>
+      <button class="take" id="take" data-i18n="take">kontrolü al</button>
+      <div class="card" id="card" aria-live="polite">
+        <div class="ct"><span data-i18n="card.k">geçilen engel</span> · <span id="cn">01</span></div>
+        <h3 id="ch">Flappy AI · DQN</h3>
+        <div class="cm"><span id="cl">maks. ödül</span><b id="cv">9.915</b></div>
+      </div>
+    </div>
+    <div class="intro">
+      <h1 class="name" id="name" aria-label="Umut Eren Akbaş"><span class="ln">Umut Eren</span> <span class="ln it">Akbaş</span></h1>
+      <div class="lede">
+        <p class="note" data-i18n="hero.note">↑ basitleştirilmiş canlandırma · ajan siz izlerken öğreniyor</p>
+        <p data-i18n="hero.p">Kendi kendine öğrenen sistemler kuran bir bilgisayar mühendisiyim. Modelleri PyTorch ve scikit-learn ile eğitip Flask servislerine dönüştürüyorum. Yukarıdaki her engel bir proje.</p>
+        <div class="ctas"><a class="btn p" href="#projects" data-i18n="cta.projects">Projeleri incele →</a><a class="btn" href="#contact" data-i18n="cta.contact">İletişime geç</a></div>
+      </div>
+    </div>
+  </section>
 
-		<!-- Custom cursor (desktop only) -->
-		<div class="cursor-dot" aria-hidden="true"></div>
-		<div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+  <section class="projects" id="projects">
+    <div class="head">
+      <h2 data-i18n="projects.h">Projeler</h2>
+      <div class="eps" aria-hidden="true"><span data-i18n="eps">keşif → sömürü</span><b>ε <span id="ev">0.000</span></b></div>
+    </div>
+    <ol class="plist" id="plist"></ol>
+  </section>
 
-		<header class="site-header" id="top">
-			<div class="container header-inner">
-				<a class="brand" href="#top" aria-label="Ana sayfa">
-					<span class="brand-avatar" aria-hidden="true">👨‍💻</span>
-					<span class="brand-text">
-						<strong>Umut Eren Akbaş</strong>
-						<small data-i18n="brand.subtitle">Bilgisayar Mühendisi Adayı</small>
-					</span>
-				</a>
-				<div class="header-actions">
-					<button class="theme-toggle" id="themeToggle" aria-label="Tema Değiştir">🌙</button>
-					<button class="theme-toggle" id="langToggle" aria-label="Dili Değiştir">TR</button>
-					<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay" aria-label="Menü">
-						<span></span><span></span>
-					</button>
-				</div>
-			</div>
-		</header>
+  <section class="skills" id="skills">
+    <div class="head">
+      <h2 data-i18n="skills.h">Yetenekler, bir ağ olarak</h2>
+      <p data-i18n="skills.p">Girdiler yeteneklerim, çıktılar projelerim. Bir projeye gelin ya da dokunun: onu üreten yetenekler yanar.</p>
+    </div>
+    <div class="net" id="net">
+      <svg id="netsvg" aria-hidden="true"></svg>
+      <div id="netlabs"></div>
+    </div>
+    <div class="netm" id="netm">
+      <div class="pbtns" id="pbtns" role="tablist"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
 
-		<!-- Fullscreen menu overlay -->
-		<div id="menuOverlay" class="menu-overlay" aria-hidden="true">
-			<nav aria-label="Birincil">
-				<ul id="nav-list">
-					<li><a href="#about"><span class="m-idx">01</span><span data-i18n="nav.about">Hakkımda</span></a></li>
-					<li><a href="#skills"><span class="m-idx">02</span><span data-i18n="nav.skills">Yetenekler</span></a></li>
-					<li><a href="#projects"><span class="m-idx">03</span><span data-i18n="nav.projects">Projeler</span></a></li>
-					<li><a href="#contact"><span class="m-idx">04</span><span data-i18n="nav.contact">İletişim</span></a></li>
-				</ul>
-			</nav>
-			<div class="menu-foot">
-				<a href="mailto:umuterenakbass@gmail.com">umuterenakbass@gmail.com</a>
-				<div class="menu-social">
-					<a href="https://github.com/umuterenakbass" target="_blank" rel="noopener">GitHub</a>
-					<a href="https://www.linkedin.com/in/umut-eren-akbaş-aba8a227a/" target="_blank" rel="noopener">LinkedIn</a>
-				</div>
-			</div>
-		</div>
+  <section class="about" id="about">
+    <h2 data-i18n="about.h">Hakkımda</h2>
+    <div class="cols">
+      <p class="big" data-i18n="about.p1">Bilgisayar mühendisliği son sınıf öğrencisiyim. Bir modeli eğitmek kadar, onu başkalarının kullanabileceği bir servise dönüştürmeyi de seviyorum.</p>
+      <div>
+        <p data-i18n="about.p2">Bitirme projemde kendi kendine Flappy Bird oynamayı öğrenen bir DQN ajanı geliştirdim: experience replay, epsilon-greedy keşif ve target network ile. Kod kalitesine ve dokümantasyona önem veririm, takım içinde rahat çalışırım.</p>
+        <dl class="goals">
+          <div><dt data-i18n="g.1k">kısa vade</dt><dd data-i18n="g.1">Üretimde çalışan bir servise katkı sağlamak</dd></div>
+          <div><dt data-i18n="g.2k">orta vade</dt><dd data-i18n="g.2">Ölçeklenebilir mimariler tasarlamak</dd></div>
+          <div><dt data-i18n="g.3k">uzun vade</dt><dd data-i18n="g.3">Ürün ve ekip liderliği</dd></div>
+          <div><dt data-i18n="g.4k">ilgi alanı</dt><dd data-i18n="g.4">MLOps, bulut, dağıtık sistemler</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-		<!-- Film grain texture -->
-		<div class="grain" aria-hidden="true"></div>
+  <section class="contact" id="contact">
+    <p class="k" data-i18n="contact.k">bir sonraki bölüm</p>
+    <a class="mail" href="mailto:umuterenakbass@gmail.com">umuterenakbass<wbr>@gmail.com</a>
+    <div class="clinks">
+      <a href="https://github.com/umuterenakbass" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/umut-eren-akba%C5%9F-aba8a227a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="assets/cv.pdf" target="_blank" rel="noopener" data-i18n="contact.cv">CV (PDF) ↓</a>
+    </div>
+  </section>
+</main>
 
-		<main>
-			<!-- Hero -->
-			<section class="section hero" id="hero">
-				<div class="container grid-2">
-					<div class="hero-copy">
-						<p class="hero-kicker" data-i18n="hero.kicker">// portfolio v2.0</p>
-						<h1 class="hero-title"><span class="line"><span class="line-inner" data-i18n="hero.hi">Merhaba, ben</span></span><span class="line"><span class="line-inner gradient-text">Umut Eren Akbaş</span></span></h1>
-						<p class="typed-line" aria-live="polite"><span id="typedRole"></span><span class="type-caret" aria-hidden="true"></span></p>
-						<p class="lead" data-i18n="hero.lead">
-							Bilgisayar mühendisliği son sınıf öğrencisiyim. <strong>Modern web</strong> ve <strong>yapay zekâ</strong> odaklı projeler geliştiriyorum. Bu sitede hedeflerimi, yetkinliklerimi ve detaylı proje anlatımlarımı bulabilirsiniz.
-						</p>
-						<div class="cta">
-							<a class="btn primary magnetic" href="#projects" data-i18n="hero.cta.projects">Projelerimi Gör</a>
-							<a class="btn outline magnetic" href="#contact" data-i18n="hero.cta.contact">İletişime Geç</a>
-						</div>
-						<ul class="quick-facts">
-							<li data-i18n="hero.fact.goal">🚀 Hedef: Backend + AI ürün geliştirme</li>
-							<li data-i18n="hero.fact.interest">🎯 İlgi: MLOps, Bulut, Dağıtık Sistemler</li>
-						</ul>
-					</div>
-					<div class="hero-card terminal" id="heroTerminal">
-						<div class="term-bar">
-							<span class="t-dot red"></span>
-							<span class="t-dot yellow"></span>
-							<span class="t-dot green"></span>
-							<span class="term-title">umut@portfolio: ~/dev</span>
-						</div>
-						<pre class="term-body"><code id="termCode"></code><span class="term-cursor" aria-hidden="true">▌</span></pre>
-						<div class="hero-badges">
-							<span class="badge">Python</span>
-							<span class="badge">PyTorch</span>
-							<span class="badge">Flask</span>
-							<span class="badge">JavaScript</span>
-						</div>
-					</div>
-				</div>
-				<a class="scroll-hint" href="#about" aria-label="Aşağı kaydır"><span></span></a>
-			</section>
+<footer class="foot">
+  <span>© <span id="yr">2026</span> Umut Eren Akbaş</span>
+  <span data-i18n="foot">el yapımı · HTML, CSS, JavaScript</span>
+</footer>
 
-			<!-- Infinite marquee: tech stack -->
-			<div class="marquee" aria-hidden="true" lang="en">
-				<div class="marquee-track">
-					<span>Python</span><span class="m-star">✦</span><span>PyTorch</span><span class="m-star">✦</span><span>Flask</span><span class="m-star">✦</span><span>JavaScript</span><span class="m-star">✦</span><span>scikit-learn</span><span class="m-star">✦</span><span>Pandas</span><span class="m-star">✦</span><span>Three.js</span><span class="m-star">✦</span><span>Docker</span><span class="m-star">✦</span>
-					<span>Python</span><span class="m-star">✦</span><span>PyTorch</span><span class="m-star">✦</span><span>Flask</span><span class="m-star">✦</span><span>JavaScript</span><span class="m-star">✦</span><span>scikit-learn</span><span class="m-star">✦</span><span>Pandas</span><span class="m-star">✦</span><span>Three.js</span><span class="m-star">✦</span><span>Docker</span><span class="m-star">✦</span>
-				</div>
-			</div>
-
-			<!-- About -->
-			<section class="section" id="about">
-				<div class="container">
-					<div class="sec-head"><h2 class="reveal"><span class="sec-no">01.</span> <span data-i18n="about.h2">Hakkımda</span></h2></div>
-					<p class="story-text" id="storyText" data-i18n="about.p">Yazılım geliştirmeyi, özellikle problem çözme ve yaratıcı düşünme yönleriyle tutkuyla seviyorum. Takım çalışmasına uyum sağlayan, kod kalitesine ve dokümantasyona önem veren bir geliştiriciyim. Bitirme projemde, yapay zekanın kendi kendine öğrendiği bir Flappy Bird oyunu geliştiriyorum; bu süreç bana hem algoritma tasarımını hem de derin öğrenmenin gerçek dünya uygulamalarını deneyimleme fırsatı sunuyor. Yeni teknolojileri keşfetmek ve öğrendiklerimi projelere dönüştürmek motivasyonumun en büyük kaynağı.</p>
-					<div class="stats">
-						<div class="stat reveal"><strong data-count="10" data-suffix="+">0+</strong><span data-i18n="about.stat.projects">Proje</span></div>
-						<div class="stat reveal"><strong data-count="15" data-suffix="">0</strong><span data-i18n="about.stat.published">Yayınlanan Repo</span></div>
-						<div class="stat reveal"><strong data-count="5" data-suffix="k+">0k+</strong><span data-i18n="about.stat.loc">Kod Satırı</span></div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Skills -->
-			<section class="section alt" id="skills">
-				<div class="container">
-					<div class="sec-head"><h2 class="reveal"><span class="sec-no">02.</span> <span data-i18n="skills.h2">Yetenekler</span></h2></div>
-					<div class="skills-grid">
-						<div class="skill reveal">
-							<div class="skill-head"><span>Python (ML / Backend)</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="--w: 85%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>PyTorch (DL)</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="--w: 80%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>scikit‑learn</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="--w: 75%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Pandas & NumPy</span><span data-i18n="level.advanced">İleri</span></div>
-							<div class="bar"><span style="--w: 85%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Flask (Web)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="--w: 72%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>NLP (LSTM/BiLSTM/CNN)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="--w: 70%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Reinforcement Learning (DQN)</span><span data-i18n="level.intermediatePlus">Orta‑İleri</span></div>
-							<div class="bar"><span style="--w: 68%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Web Scraping (BeautifulSoup)</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="--w: 65%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Frontend (HTML/CSS/JS, Bootstrap)</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="--w: 60%"></span></div>
-						</div>
-						<div class="skill reveal">
-							<div class="skill-head"><span>Pygame & Game AI</span><span data-i18n="level.intermediate">Orta</span></div>
-							<div class="bar"><span style="--w: 60%"></span></div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Projects -->
-			<section class="section" id="projects">
-				<div class="container">
-					<div class="sec-head"><h2 class="reveal"><span class="sec-no">03.</span> <span data-i18n="projects.h2">Projeler</span></h2></div>
-					<p class="muted reveal" data-i18n="projects.sub">Her kart tıklanınca özet, görseller, teknoloji etiketleri ve küçük bir grafik ile detaylar açılır.</p>
-					<div id="projectGrid" class="project-grid" aria-live="polite"></div>
-				</div>
-			</section>
-
-			<!-- Infinite marquee: status (tilted) -->
-			<div class="marquee tilt reverse" aria-hidden="true" lang="en">
-				<div class="marquee-track">
-					<span>Open to Work</span><span class="m-star">✦</span><span>Backend</span><span class="m-star">✦</span><span>AI / ML</span><span class="m-star">✦</span><span>Full-Stack</span><span class="m-star">✦</span><span>MLOps</span><span class="m-star">✦</span><span>Cloud</span><span class="m-star">✦</span>
-					<span>Open to Work</span><span class="m-star">✦</span><span>Backend</span><span class="m-star">✦</span><span>AI / ML</span><span class="m-star">✦</span><span>Full-Stack</span><span class="m-star">✦</span><span>MLOps</span><span class="m-star">✦</span><span>Cloud</span><span class="m-star">✦</span>
-				</div>
-			</div>
-
-			<!-- Contact -->
-			<section class="section alt" id="contact">
-				<div class="container">
-					<div class="sec-head"><h2 class="reveal"><span class="sec-no">04.</span> <span data-i18n="contact.h2">İletişim</span></h2></div>
-					<p class="reveal" data-i18n="contact.p">Proje veya iş birliği için benimle iletişime geçebilirsiniz.</p>
-					<div class="contact-grid">
-						<a class="contact-card reveal" href="mailto:umuterenakbass@gmail.com">
-							<span class="cc-icon">📧</span>
-							<strong>Email</strong>
-							<span class="cc-detail">umuterenakbass@gmail.com</span>
-						</a>
-						<a class="contact-card reveal" href="https://github.com/umuterenakbass" target="_blank" rel="noopener">
-							<span class="cc-icon">🐙</span>
-							<strong>GitHub</strong>
-							<span class="cc-detail">@umuterenakbass</span>
-						</a>
-						<a class="contact-card reveal" href="https://www.linkedin.com/in/umut-eren-akbaş-aba8a227a/" target="_blank" rel="noopener">
-							<span class="cc-icon">💼</span>
-							<strong>LinkedIn</strong>
-							<span class="cc-detail">umut-eren-akbaş</span>
-						</a>
-						<a class="contact-card reveal" href="assets/cv.pdf" download>
-							<span class="cc-icon">📄</span>
-							<strong data-i18n="cv.download">CV'yi İndir</strong>
-							<span class="cc-detail">PDF</span>
-						</a>
-					</div>
-				</div>
-			</section>
-
-			<!-- Mega CTA -->
-			<section class="section cta-section">
-				<div class="container">
-					<p class="cta-kicker reveal" data-i18n="cta.kicker">Bir fikrin mi var?</p>
-					<a class="mega-cta reveal" href="mailto:umuterenakbass@gmail.com"><span class="cta-txt" data-i18n="cta.talk">Birlikte çalışalım</span><span class="cta-arrow">↗</span></a>
-				</div>
-			</section>
-		</main>
-
-		<footer class="site-footer">
-			<div class="container footer-inner">
-				<p>© <span id="year"></span> Umut Eren Akbaş — <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></p>
-				<p class="footer-built" data-i18n="footer.built">HTML, CSS, JS &amp; Three.js ile el yapımı ✨</p>
-			</div>
-		</footer>
-
-		<button id="backToTop" aria-label="Yukarı çık">↑</button>
-
-		<!-- Project case study (fullscreen) -->
-		<dialog id="projectModal" class="modal">
-			<div class="modal-card case" role="document" aria-labelledby="modalTitle">
-				<div class="case-ghost" id="caseGhost" aria-hidden="true"></div>
-				<button class="modal-close" data-i18n-attr="aria-label" data-i18n="modal.close" aria-label="Kapat">×</button>
-				<div class="case-inner">
-					<header class="case-head">
-						<p class="case-idx"><span id="caseIdx">01 / 05</span> <span class="case-kicker" data-i18n="case.kicker">// proje detayı</span></p>
-						<h3 id="modalTitle" class="case-title" data-i18n="modal.titlePlaceholder">Proje Başlığı</h3>
-						<div class="chip-list" id="modalTags"></div>
-					</header>
-					<div class="modal-body case-body">
-						<div class="modal-media">
-							<img id="modalImage" src="assets/placeholder.svg" alt="Proje görseli" />
-							<div class="modal-thumbs" id="modalThumbs"></div>
-						</div>
-						<div class="modal-content">
-							<h4 class="case-sub" data-i18n="case.about">Proje Hakkında</h4>
-							<p id="modalDesc" class="case-desc" data-i18n="modal.descPlaceholder">Proje açıklaması burada.</p>
-							<div class="modal-links" id="modalLinks"></div>
-							<h4 class="case-sub" data-i18n="case.metrics">Metrikler</h4>
-							<div class="chart-box">
-								<canvas id="modalChart" height="170" aria-label="Proje metrik grafiği"></canvas>
-							</div>
-						</div>
-					</div>
-					<footer class="case-nav">
-						<button class="btn outline" id="casePrev">← <span data-i18n="case.prev">Önceki Proje</span></button>
-						<button class="btn outline" id="caseNext"><span data-i18n="case.next">Sonraki Proje</span> →</button>
-					</footer>
-				</div>
-			</div>
-		</dialog>
-
-		<!-- Inline project data for local file viewing; main.js will also try data/projects.json when served -->
-		<script id="project-data" type="application/json">
-			{
-				"projects": [
-					{
-						"id": "flappy-ai",
-						"title": {"tr":"Deep Q-Learning ile Özerk Flappy Bird Oyunu","en":"Autonomous Flappy Bird with Deep Q-Learning"},
-						"summary": {"tr":"PyTorch ile geliştirilen DQN ajanı; experience replay, epsilon-greedy ve target network güncellemeleriyle Flappy Bird oynuyor.","en":"A PyTorch DQN agent plays Flappy Bird using experience replay, epsilon-greedy, and target network updates."},
-						"description": {"tr":"PyTorch tabanlı Deep Q-Network (DQN) yaklaşımıyla Flappy Bird oynayan bir ajan. Experience replay, epsilon-greedy keşif, hedef ağ (target network) ve istikrarı artıran modern DQN teknikleriyle eğitildi. Pygame ortamı üzerinde eğitim/izleme ve performans metrikleri raporlandı.","en":"A Flappy Bird agent built with a PyTorch Deep Q-Network (DQN). Trained with experience replay, epsilon-greedy exploration, a target network, and other stability techniques. Training/monitoring on a Pygame environment with reported performance metrics."},
-						"tags": ["Deep Learning", "Reinforcement Learning", "DQN", "PyTorch", "Game AI", "Machine Learning", "Flappy Bird", "Python", "Pygame"],
-						"images": [
-							"assets/projects/project5/ss1.png",
-							"assets/projects/project5/metrics.png"
-						],
-						"links": {"repo": "https://github.com/umuterenakbass/flappy_ai"},
-						"metrics": {
-							"Ortalama Ödül": 817.99,
-							"Medyan Ödül": 528.60,
-							"Std Sapma": 1297.91,
-							"Minimum Ödül": -922.38,
-							"Maksimum Ödül": 9915.90,
-							"En İyi Episode": 163,
-							"En Kötü Episode": 34
-						}
-					},
-					{
-						"id": "fake-news-analysis",
-						"title": {"tr":"Yalan Haber Analizi","en":"Fake News Analysis"},
-						"summary": {"tr":"Makine öğrenmesi ile sahte haber tespiti yapan web uygulaması.","en":"A web app that detects fake news with machine learning."},
-						"description": {"tr":"Makine öğrenmesi ile haber metinlerinde sahte/gerçek sınıflandırması yapan Flask tabanlı bir web uygulaması. scikit-learn, pandas ve NumPy ile eğitim; Bootstrap 5 ile arayüz; sonuçlarda güven skoru gösterimi.","en":"A Flask web app for fake/real classification on news text using scikit‑learn, pandas, and NumPy; Bootstrap 5 UI; shows a confidence score for predictions."},
-						"tags": ["Python", "Flask", "scikit-learn", "pandas", "NumPy", "Bootstrap 5"],
-						"images": [
-							"assets/projects/project4/ss1.png"
-						],
-						"links": {"repo": "https://github.com/umuterenakbass/fake-news-detection"},
-						"metrics": {
-							"Accuracy": 93,
-							"FAKE F1": 93,
-							"REAL F1": 93
-						}
-					},
-					{
-						"id": "p-reddit-sentiment-analysis",
-						"title": {"tr":"Reddit Yorumları Üzerinde Duygu Analizi","en":"Sentiment Analysis on Reddit Comments"},
-						"summary": {"tr":"Reddit’ten çekilen 7000 yorumda LSTM, BiLSTM ve CNN ile duygu analizi; Flask arayüzünde görselleştirme.","en":"Sentiment analysis on 7k Reddit comments with LSTM, BiLSTM, and CNN; visualized in a Flask UI."},
-						"description": {"tr":"Bu proje kapsamında, Reddit’ten PRAW ile toplanan 7000 İngilizce yorum temizlenmiş ve TextBlob ile pozitif/negatif/nötr olarak etiketlenmiştir. LSTM, BiLSTM ve CNN modelleri ile sınıflandırma yapılmış; doğruluk, kayıp ve F1 skorları analiz edilmiştir. Sonuçlar Flask tabanlı web uygulamasında grafiksel sunulmuştur; veri dengesizliği ve underfitting etkileri çeşitli yöntemlerle ele alınmıştır.","en":"Collected 7,000 English comments from Reddit with PRAW, cleaned and labeled as positive/negative/neutral via TextBlob. Trained LSTM, BiLSTM, and CNN models; analyzed accuracy, loss, and F1 scores. Results are visualized in a Flask web app; addressed class imbalance and underfitting with various techniques."},
-						"tags": ["Python", "Flask", "Deep Learning", "NLP", "LSTM", "BiLSTM", "CNN", "TextBlob"],
-						"images": [
-							"assets/projects/project3/accuracy.png",
-							"assets/projects/project3/f1_score.png",
-							"assets/projects/project3/loss.png"
-						],
-						"links": {"repo": "https://github.com/umuterenakbass/redditscrap"},
-						"metrics": {
-							"LSTM F1": 79,
-							"BiLSTM F1": 79,
-							"CNN F1": 77
-						}
-					},
-					{
-						"id": "top-movie",
-						"title": {"tr":"CineFind","en":"CineFind"},
-						"summary": {"tr":"IMDb Film Keşif Uygulaması","en":"IMDb Movie Discovery App"},
-						"description": {"tr":"IMDb verisiyle tür bazında en yüksek puanlı filmleri keşfetmeye yardımcı bir web uygulaması. Modern arayüz, hızlı scraping, rastgele öneriler ve CSV dışa aktarma özellikleri içerir.","en":"A web app to discover top‑rated movies by genre using IMDb data. Features a modern UI, fast scraping, random recommendations, and CSV export."},
-						"tags": ["Python", "Flask", "BeautifulSoup", "HTML", "CSS", "JavaScript"],
-						"images": [
-							"assets/projects/project2/ss1.png",
-							"assets/projects/project2/ss2.png",
-							"assets/projects/project2/ss3.png"
-						],
-						"links": {"repo": "https://github.com/umuterenakbass/topmovie"},
-						"metrics": {
-							"Routes": 70,
-							"Kategoriler": 87,
-							"Scraping Yöntemi": 100,
-							"Frontend Fonksiyon": 75,
-							"CSS Animasyon": 80
-						}
-					},
-					{
-						"id": "music-recommender",
-						"title": {"tr":"Musicommend","en":"Musicommend"},
-						"summary": {"tr":"KNN tabanlı müzik öneri sistemi","en":"Music Recommender using KNN"},
-						"description": {"tr":"Ses özelliklerine dayalı benzer şarkılar öneren K‑En Yakın Komşu (KNN) tabanlı bir müzik öneri sistemi.","en":"A K‑Nearest Neighbors (KNN) based music recommendation system suggesting similar songs using audio features."},
-						"tags": ["Python", "NumPy", "Pandas", "Scikit-learn", "KNN"],
-						"images": [
-							"assets/projects/project1/ss1.png",
-							"assets/projects/project1/ss2.png"
-						],
-						"links": {"repo": "https://github.com/umuterenakbass/musicomend"},
-						"metrics": {
-							"Başarı Oranı": 100,
-							"Çeşitlilik": 91,
-							"Yanıt Hızı": 99,
-							"Benzerlik": 9
-						}
-					}
-				]
-			}
-		</script>
-	</body>
+<script src="js/main.js" defer></script>
+<script src="js/game.js" defer></script>
+</body>
 </html>

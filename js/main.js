@@ -1,401 +1,250 @@
-(function(){
-  const root = document.documentElement;
-  const isFile = location.protocol === 'file:';
-  const $ = (sel, p=document) => p.querySelector(sel);
-  const $$ = (sel, p=document) => Array.from(p.querySelectorAll(sel));
+/* Umut Eren Akbaş — portfolio. Data, language, projects, skills network, epsilon settle. */
+(() => {
+  const SKILLS = [
+    { tr: "Python", en: "Python" },
+    { tr: "PyTorch", en: "PyTorch" },
+    { tr: "scikit-learn", en: "scikit-learn" },
+    { tr: "pandas · NumPy", en: "pandas · NumPy" },
+    { tr: "Flask", en: "Flask" },
+    { tr: "NLP · LSTM / CNN", en: "NLP · LSTM / CNN" },
+    { tr: "Pekiştirmeli öğrenme", en: "Reinforcement learning" },
+    { tr: "Web scraping", en: "Web scraping" },
+    { tr: "Frontend", en: "Frontend" },
+    { tr: "Pygame", en: "Pygame" }
+  ];
 
-  // i18n
-  let currentLang = (function(){ try{return localStorage.getItem('lang')||'tr'}catch{return 'tr'}})();
-  const i18n = {
-    tr: {
-      'brand.subtitle': 'Bilgisayar Mühendisi Adayı',
-      'nav.about': 'Hakkımda',
-      'nav.skills': 'Yetenekler',
-      'nav.projects': 'Projeler',
-      'nav.contact': 'İletişim',
-
-      'hero.kicker': '// portfolyo v2.0',
-      'hero.hi': 'Merhaba, ben',
-      'hero.lead': 'Bilgisayar mühendisliği son sınıf öğrencisiyim. Modern web ve yapay zekâ odaklı projeler geliştiriyorum. Bu sitede hedeflerimi, yetkinliklerimi ve detaylı proje anlatımlarımı bulabilirsiniz.',
-      'hero.cta.projects': 'Projelerimi Gör',
-      'hero.cta.contact': 'İletişime Geç',
-      'hero.fact.goal': '🚀 Hedef: Backend + AI ürün geliştirme',
-      'hero.fact.interest': '🎯 İlgi: MLOps, Bulut, Dağıtık Sistemler',
-
-      'about.h2': 'Hakkımda',
-      'about.p': 'Yazılım geliştirmeyi, özellikle problem çözme ve yaratıcı düşünme yönleriyle tutkuyla seviyorum. Takım çalışmasına uyum sağlayan, kod kalitesine ve dokümantasyona önem veren bir geliştiriciyim. Bitirme projemde, yapay zekanın kendi kendine öğrendiği bir Flappy Bird oyunu geliştiriyorum; bu süreç bana hem algoritma tasarımını hem de derin öğrenmenin gerçek dünya uygulamalarını deneyimleme fırsatı sunuyor. Yeni teknolojileri keşfetmek ve öğrendiklerimi projelere dönüştürmek motivasyonumun en büyük kaynağı.',
-      'about.stat.projects': 'Proje',
-      'about.stat.published': 'Yayınlanan Repo',
-      'about.stat.loc': 'Kod Satırı',
-      'about.goals.h3': 'Kısa ve Uzun Vadeli Hedefler',
-      'about.goals.s1': 'Kısa vadede üretimde çalışan bir servise katkı sağlamak',
-      'about.goals.s2': 'Orta vadede ölçeklenebilir mimariler tasarlamak',
-      'about.goals.s3': 'Uzun vadede ürün ve ekip liderliği',
-
-      'skills.h2': 'Yetenekler',
-      'level.advanced': 'İleri',
-      'level.intermediatePlus': 'Orta‑İleri',
-      'level.intermediate': 'Orta',
-
-      'projects.h2': 'Projeler',
-      'projects.sub': 'Her kart tıklanınca özet, görseller, teknoloji etiketleri ve küçük bir grafik ile detaylar açılır.',
-
-      'contact.h2': 'İletişim',
-      'contact.p': 'Proje veya iş birliği için benimle iletişime geçebilirsiniz.',
-      'cta.kicker': 'Bir fikrin mi var?',
-      'cta.talk': 'Birlikte çalışalım',
-      'cv.download': "CV'yi İndir",
-      'footer.rights': 'Tüm hakları saklıdır.',
-      'footer.built': 'HTML, CSS, JS & Three.js ile el yapımı ✨',
-      'footer.back': 'Yukarı çık ↑',
-
-      'btn.details': 'Detayları Gör',
-      'btn.source': 'Kaynak Kod',
-      'btn.demo': 'Demo',
-      'btn.liveDemo': 'Canlı Demo',
-
-      'modal.close': 'Kapat',
-      'modal.titlePlaceholder': 'Proje Başlığı',
-      'modal.descPlaceholder': 'Proje açıklaması burada.',
-      'chart.metrics': 'Metrikler',
-      'case.kicker': '// proje detayı',
-      'case.about': 'Proje Hakkında',
-      'case.metrics': 'Metrikler',
-      'case.prev': 'Önceki Proje',
-      'case.next': 'Sonraki Proje',
+  const PROJECTS = [
+    {
+      title: { tr: "Flappy AI · DQN", en: "Flappy AI · DQN" },
+      headline: { v: "9.915", tr: "maks. ödül", en: "max reward", ven: "9,915" },
+      desc: {
+        tr: "Bitirme projem. PyTorch ile yazılmış bir Deep Q-Network ajanı Flappy Bird oynamayı kendi kendine öğreniyor. Experience replay, epsilon-greedy keşif ve target network güncellemeleriyle eğitildi; Pygame ortamında izlendi ve performans metrikleri raporlandı.",
+        en: "My capstone. A Deep Q-Network agent written in PyTorch teaches itself to play Flappy Bird. Trained with experience replay, epsilon-greedy exploration and target-network updates; monitored in a Pygame environment with reported performance metrics."
+      },
+      mets: [["9.915", "maks. ödül", "max reward", "9,915"], ["818", "ort. ödül", "mean reward"], ["529", "medyan ödül", "median reward"]],
+      tags: ["PyTorch", "DQN", "Reinforcement Learning", "Pygame", "Python"],
+      imgs: ["project5-metrics", "project5-ss1"],
+      repo: "https://github.com/umuterenakbass/flappy_ai",
+      skills: [0, 1, 6, 9], hidden: [0, 2, 4]
     },
+    {
+      title: { tr: "Yalan Haber Tespiti", en: "Fake News Detection" },
+      headline: { v: "%93", tr: "doğruluk", en: "accuracy", ven: "93%" },
+      desc: {
+        tr: "Haber metinlerini sahte ya da gerçek olarak sınıflandıran Flask tabanlı web uygulaması. scikit-learn, pandas ve NumPy ile eğitildi; arayüz her tahmin için bir güven skoru gösteriyor.",
+        en: "A Flask web app that classifies news text as fake or real. Trained with scikit-learn, pandas and NumPy; the UI shows a confidence score for every prediction."
+      },
+      mets: [["%93", "doğruluk", "accuracy", "93%"], ["0,93", "F1 · sahte", "F1 · fake", "0.93"], ["0,93", "F1 · gerçek", "F1 · real", "0.93"]],
+      tags: ["Python", "Flask", "scikit-learn", "pandas", "NumPy", "Bootstrap 5"],
+      imgs: ["project4-ss1"],
+      repo: "https://github.com/umuterenakbass/fake-news-detection",
+      skills: [0, 2, 3, 4, 8], hidden: [1, 3]
+    },
+    {
+      title: { tr: "Reddit Duygu Analizi", en: "Reddit Sentiment Analysis" },
+      headline: { v: "0,79", tr: "F1 · BiLSTM", en: "F1 · BiLSTM", ven: "0.79" },
+      desc: {
+        tr: "PRAW ile Reddit'ten toplanan 7.000 İngilizce yorum temizlendi ve TextBlob ile etiketlendi. LSTM, BiLSTM ve CNN modelleri karşılaştırıldı; sınıf dengesizliği ve underfitting ele alındı. Sonuçlar Flask arayüzünde grafiklerle sunuluyor.",
+        en: "7,000 English comments collected from Reddit with PRAW, cleaned and labelled with TextBlob. Compared LSTM, BiLSTM and CNN models, addressing class imbalance and underfitting. Results are charted in a Flask UI."
+      },
+      mets: [["0,79", "F1 · LSTM", "F1 · LSTM", "0.79"], ["0,79", "F1 · BiLSTM", "F1 · BiLSTM", "0.79"], ["0,77", "F1 · CNN", "F1 · CNN", "0.77"]],
+      tags: ["Python", "Flask", "NLP", "LSTM", "BiLSTM", "CNN", "TextBlob"],
+      imgs: ["project3-accuracy", "project3-f1_score", "project3-loss"],
+      repo: "https://github.com/umuterenakbass/redditscrap",
+      skills: [0, 1, 3, 4, 5], hidden: [1, 2, 5]
+    },
+    {
+      title: { tr: "CineFind", en: "CineFind" },
+      headline: { v: "Flask", tr: "IMDb scraping", en: "IMDb scraping" },
+      desc: {
+        tr: "IMDb verisinden türe göre en yüksek puanlı filmleri bulan web uygulaması. Hızlı scraping, rastgele öneri ve CSV dışa aktarma içeriyor.",
+        en: "A web app that finds the top-rated films by genre from IMDb data, with fast scraping, random picks and CSV export."
+      },
+      mets: [],
+      tags: ["Python", "Flask", "BeautifulSoup", "HTML", "CSS", "JavaScript"],
+      imgs: ["project2-ss1", "project2-ss2", "project2-ss3"],
+      repo: "https://github.com/umuterenakbass/topmovie",
+      skills: [0, 4, 7, 8], hidden: [3, 5]
+    },
+    {
+      title: { tr: "Musicommend", en: "Musicommend" },
+      headline: { v: "KNN", tr: "müzik önerisi", en: "music recs" },
+      desc: {
+        tr: "Ses özelliklerine bakarak benzer şarkılar öneren, K-En Yakın Komşu tabanlı bir müzik öneri sistemi.",
+        en: "A K-Nearest-Neighbours music recommender that suggests similar songs from their audio features."
+      },
+      mets: [],
+      tags: ["Python", "NumPy", "pandas", "scikit-learn", "KNN"],
+      imgs: ["project1-ss1", "project1-ss2"],
+      repo: "https://github.com/umuterenakbass/musicomend",
+      skills: [0, 2, 3], hidden: [0, 3]
+    }
+  ];
+
+  const T = {
+    tr: {},
     en: {
-      'brand.subtitle': 'Computer Engineering Student',
-      'nav.about': 'About',
-      'nav.skills': 'Skills',
-      'nav.projects': 'Projects',
-      'nav.contact': 'Contact',
-
-      'hero.kicker': '// portfolio v2.0',
-      'hero.hi': "Hi, I'm",
-      'hero.lead': 'I am a senior computer engineering student. I build modern web and AI‑focused projects. Here you can find my goals, skills, and detailed project write‑ups.',
-      'hero.cta.projects': 'View Projects',
-      'hero.cta.contact': 'Contact Me',
-      'hero.fact.goal': '🚀 Goal: Backend + AI product development',
-      'hero.fact.interest': '🎯 Interest: MLOps, Cloud, Distributed Systems',
-
-      'about.h2': 'About',
-      'about.p': 'I’m passionate about software development—especially problem solving and creative thinking. I value code quality and documentation and work well in teams. In my capstone, I’m building a Flappy Bird agent that learns by itself; it’s a great way to practice algorithm design and real‑world deep learning. Exploring new tech and turning what I learn into projects is my biggest motivation.',
-      'about.stat.projects': 'Projects',
-      'about.stat.published': 'Published Repos',
-      'about.stat.loc': 'Lines of Code',
-      'about.goals.h3': 'Short and Long‑Term Goals',
-      'about.goals.s1': 'Contribute to a production service (short term)',
-      'about.goals.s2': 'Design scalable architectures (mid term)',
-      'about.goals.s3': 'Product and team leadership (long term)',
-
-      'skills.h2': 'Skills',
-      'level.advanced': 'Advanced',
-      'level.intermediatePlus': 'Intermediate+',
-      'level.intermediate': 'Intermediate',
-
-      'projects.h2': 'Projects',
-      'projects.sub': 'Click any card to see details with summary, images, tech tags, and a small chart.',
-
-      'contact.h2': 'Contact',
-      'contact.p': 'Feel free to reach out for projects or collaboration.',
-      'cta.kicker': 'Got an idea in mind?',
-      'cta.talk': "Let's work together",
-      'cv.download': 'Download CV',
-      'footer.rights': 'All rights reserved.',
-      'footer.built': 'Handcrafted with HTML, CSS, JS & Three.js ✨',
-      'footer.back': 'Back to top ↑',
-
-      'btn.details': 'View Details',
-      'btn.source': 'Source Code',
-      'btn.demo': 'Demo',
-      'btn.liveDemo': 'Live Demo',
-
-      'modal.close': 'Close',
-      'modal.titlePlaceholder': 'Project Title',
-      'modal.descPlaceholder': 'Project description goes here.',
-      'chart.metrics': 'Metrics',
-      'case.kicker': '// case study',
-      'case.about': 'About the Project',
-      'case.metrics': 'Metrics',
-      'case.prev': 'Previous Project',
-      'case.next': 'Next Project',
+      skip: "Skip to content", open: "open to work", "nav.projects": "projects", "nav.skills": "skills", "nav.about": "about", "nav.contact": "contact", menu: "menu",
+      take: "take control", "card.k": "obstacle passed",
+      "hero.note": "↑ simplified animation · the agent learns while you watch",
+      "hero.p": "I'm a computer engineer who builds systems that learn by themselves. I train models with PyTorch and scikit-learn and ship them as Flask services. Every obstacle above is a project.",
+      "cta.projects": "See the projects →", "cta.contact": "Get in touch",
+      "projects.h": "Projects", eps: "explore → exploit",
+      "skills.h": "Skills, as a network", "skills.p": "Inputs are my skills, outputs are my projects. Hover or tap a project to light up the skills that produced it.",
+      "about.h": "About",
+      "about.p1": "I'm a final-year computer engineering student. I enjoy training a model as much as turning it into a service other people can actually use.",
+      "about.p2": "For my capstone I built a DQN agent that teaches itself to play Flappy Bird, with experience replay, epsilon-greedy exploration and a target network. I care about code quality and documentation, and I work well in a team.",
+      "g.1k": "short term", "g.1": "Contribute to a service running in production", "g.2k": "mid term", "g.2": "Design scalable architectures", "g.3k": "long term", "g.3": "Product and team leadership", "g.4k": "interests", "g.4": "MLOps, cloud, distributed systems",
+      "contact.k": "the next episode", "contact.cv": "CV (PDF) ↓", foot: "hand-made · HTML, CSS, JavaScript",
+      hud: ["mode", "agent · DQN", "you", "episode", "score", "best", "epsilon", "Q(wait)", "Q(flap)"], back: "give back", repo: "Code on GitHub ↗", detail: "details"
     }
   };
-  function t(key){
-    return (i18n[currentLang] && i18n[currentLang][key]) || (i18n.tr && i18n.tr[key]) || key;
-  }
-  function setLanguage(lang){
-    currentLang = lang === 'en' ? 'en' : 'tr';
-    try{ localStorage.setItem('lang', currentLang); }catch{}
-    try{ document.documentElement.setAttribute('lang', currentLang);}catch{}
-    // Update static i18n nodes
-    $$('[data-i18n]').forEach(node=>{
-      const key = node.getAttribute('data-i18n');
-      const attr = node.getAttribute('data-i18n-attr');
-      const val = t(key);
-      if(attr){ node.setAttribute(attr, val); }
-      else { node.textContent = val; }
+  T.tr.hud = ["mod", "ajan · DQN", "siz", "bölüm", "skor", "en iyi", "epsilon", "Q(bekle)", "Q(zıpla)"];
+  T.tr.back = "ajana geri ver"; T.tr.repo = "GitHub'da kod ↗";
+
+  const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+  let lang = store.get("lang") || "tr";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // capture Turkish defaults from the HTML
+  document.querySelectorAll("[data-i18n]").forEach(e => { T.tr[e.dataset.i18n] = e.textContent });
+
+  const head = p => (lang === "en" && p.headline.ven) || p.headline.v;
+  window.PORT = {
+    projects: PROJECTS, get lang() { return lang }, t: k => (T[lang][k] ?? T.tr[k]),
+    card: i => { const p = PROJECTS[i]; return { n: "0" + (i + 1), title: p.title[lang], v: head(p), l: p.headline[lang] } }
+  };
+
+  /* projects list */
+  function renderProjects() {
+    const open = [...document.querySelectorAll(".pi.on")].map(e => +e.dataset.i);
+    $("plist").innerHTML = PROJECTS.map((p, i) => `
+      <li class="pi${open.includes(i) ? " on" : ""}" data-i="${i}">
+        <button aria-expanded="${open.includes(i)}" aria-controls="pd${i}">
+          <span class="n ew">0${i + 1}</span><span class="t ew">${esc(p.title[lang])}</span>
+          <span class="v ew">${esc(head(p))} · ${esc(p.headline[lang])}</span><span class="x" aria-hidden="true">+</span>
+        </button>
+        <div class="pd" id="pd${i}"><div><div class="pdi">
+          <div>
+            <p>${esc(p.desc[lang])}</p>
+            ${p.mets.length ? `<div class="mets">${p.mets.map(m => `<div><b>${esc(lang === "en" && m[3] ? m[3] : m[0])}</b><span>${esc(lang === "en" ? m[2] : m[1])}</span></div>`).join("")}</div>` : ""}
+            <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+            <a class="repo" href="${p.repo}" target="_blank" rel="noopener">${esc(window.PORT.t("repo"))}</a>
+          </div>
+          <div class="shots">${p.imgs.map(s => `<img src="assets/img/${s}.webp" alt="${esc(p.title[lang])}" loading="lazy" decoding="async">`).join("")}</div>
+        </div></div></div>
+      </li>`).join("");
+    $("plist").querySelectorAll(".pi>button").forEach(b => b.onclick = () => {
+      const li = b.parentElement, on = !li.classList.contains("on");
+      li.classList.toggle("on", on); b.setAttribute("aria-expanded", on);
     });
-    // Update language toggle text
-    const lt = $('#langToggle');
-    if(lt) lt.textContent = currentLang.toUpperCase();
-    // Update dynamic content that depends on language
-    initProjects();
-    // Notify effects (typing animation etc.)
-    window.dispatchEvent(new CustomEvent('app:langchange', {detail:{lang: currentLang}}));
   }
-  function toggleLanguage(){ setLanguage(currentLang === 'tr' ? 'en' : 'tr'); }
 
-  // Theme
-  function setTheme(t){
-    if(t === 'light') root.classList.add('light');
-    else root.classList.remove('light');
-    try{localStorage.setItem('theme', t);}catch{}
-    $('#themeToggle').textContent = root.classList.contains('light') ? '🌙' : '☀️';
-    // Notify 3D scene so material colors follow the theme
-    window.dispatchEvent(new CustomEvent('app:themechange', {detail:{theme: t}}));
-  }
-  function toggleTheme(){ setTheme(root.classList.contains('light') ? 'dark' : 'light'); }
-
-  // Nav
-  function initNav(){
-    const btn = $('.nav-toggle');
-    const list = $('#nav-list');
-    btn?.addEventListener('click', ()=>{
-      const open = list.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(open));
+  /* skills network */
+  let cur = 0, auto = true;
+  function drawNet() {
+    const net = $("net"), sv = $("netsvg");
+    // mobile: project tabs + skill chips
+    $("pbtns").innerHTML = PROJECTS.map((p, k) => `<button role="tab" data-k="${k}" aria-selected="false">${esc(p.title[lang])}</button>`).join("");
+    $("chips").innerHTML = SKILLS.map((s, i) => `<span id="ci${i}">${esc(s[lang])}</span>`).join("");
+    $("pbtns").querySelectorAll("button").forEach(b => b.onclick = () => { auto = false; light(+b.dataset.k) });
+    const W = net.clientWidth, H = net.clientHeight, top = 40, bot = H - 10;
+    if (!W) { sv.innerHTML = ""; $("netlabs").innerHTML = ""; light(cur); return }
+    const xi = W * .2, xh = W * .44, xo = W * .62;
+    const yi = i => top + (bot - top) * (i + .5) / SKILLS.length, yh = j => top + (bot - top) * (j + .5) / 6, yo = k => top + (bot - top) * (k + .5) / PROJECTS.length;
+    sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let L = "";
+    SKILLS.forEach((_, i) => { for (let j = 0; j < 6; j++) L += `<line data-a="i${i}" data-b="h${j}" x1="${xi}" y1="${yi(i)}" x2="${xh}" y2="${yh(j)}"/>` });
+    for (let j = 0; j < 6; j++) PROJECTS.forEach((_, k) => { L += `<line data-a="h${j}" data-b="o${k}" x1="${xh}" y1="${yh(j)}" x2="${xo}" y2="${yo(k)}"/>` });
+    let N = SKILLS.map((_, i) => `<circle id="ni${i}" cx="${xi}" cy="${yi(i)}" r="6"/>`).join("");
+    for (let j = 0; j < 6; j++) N += `<circle id="nh${j}" cx="${xh}" cy="${yh(j)}" r="9"/>`;
+    N += PROJECTS.map((_, k) => `<circle id="no${k}" cx="${xo}" cy="${yo(k)}" r="11"/>`).join("");
+    sv.innerHTML = `<g>${L}</g>${N}`;
+    const cap = lang === "en" ? ["input · skills", "hidden layer", "output · projects"] : ["girdi · yetenekler", "gizli katman", "çıktı · projeler"];
+    $("netlabs").innerHTML =
+      `<span class="cap" style="right:${W - xi + 18}px">${cap[0]}</span><span class="cap" style="left:${xh - 40}px">${cap[1]}</span><span class="cap" style="left:${xo + 26}px">${cap[2]}</span>` +
+      SKILLS.map((s, i) => `<span class="lab" id="li${i}" style="right:${W - xi + 18}px;top:${yi(i)}px">${esc(s[lang])}</span>`).join("") +
+      PROJECTS.map((p, k) => `<button class="out" id="lo${k}" data-k="${k}" style="left:${xo + 26}px;top:${yo(k)}px"><b>${esc(p.title[lang])}</b><span>${esc(head(p))} · ${esc(p.headline[lang])}</span></button>`).join("");
+    $("netlabs").querySelectorAll(".out").forEach(o => {
+      o.onmouseenter = o.onfocus = () => { auto = false; light(+o.dataset.k) };
+      o.onmouseleave = o.onblur = () => { auto = true };
+      o.onclick = () => { auto = false; light(+o.dataset.k) };
     });
-
-    // Active link on scroll
-    const links = $$('#nav-list a');
-    const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){
-          const id = '#' + e.target.id;
-          links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===id));
-        }
-      })
-    }, {rootMargin:'-40% 0px -50% 0px', threshold:[0,1]});
-    sections.forEach(s=>io.observe(s));
+    light(cur);
   }
-
-  // Projects
-  async function loadProjects(){
-    // Prefer external when served via http, else fallback to inline JSON
-    try{
-      if(!isFile){
-        const resp = await fetch('data/projects.json', {cache:'no-cache'});
-        if(resp.ok){
-          const d = await resp.json();
-          return d.projects || [];
-        }
-      }
-    }catch{}
-    // Fallback inline
-    try{
-      const json = JSON.parse($('#project-data')?.textContent || '{}');
-      return json.projects || [];
-    }catch{ return []; }
+  function light(k) {
+    cur = k; const p = PROJECTS[k];
+    $("netsvg").querySelectorAll("line").forEach(l => {
+      const a = l.dataset.a, b = l.dataset.b;
+      l.classList.toggle("on", (a[0] === "i" && p.skills.includes(+a.slice(1)) && p.hidden.includes(+b.slice(1))) || (a[0] === "h" && p.hidden.includes(+a.slice(1)) && b === "o" + k));
+    });
+    $("netsvg").querySelectorAll("circle").forEach(c => {
+      const t = c.id[1], i = +c.id.slice(2);
+      c.classList.toggle("on", (t === "i" && p.skills.includes(i)) || (t === "h" && p.hidden.includes(i)) || (t === "o" && i === k));
+    });
+    SKILLS.forEach((_, i) => { $("li" + i)?.classList.toggle("on", p.skills.includes(i)); $("ci" + i)?.classList.toggle("on", p.skills.includes(i)) });
+    PROJECTS.forEach((_, i) => { $("lo" + i)?.classList.toggle("on", i === k); $("pbtns").children[i]?.setAttribute("aria-selected", i === k) });
   }
+  setInterval(() => { if (auto && !document.hidden) light((cur + 1) % PROJECTS.length) }, 2600);
 
-  function localizeField(val){
-    if(val && typeof val === 'object' && (val.tr || val.en)){
-      return val[currentLang] || val.tr || val.en || '';
-    }
-    return val;
+  /* language */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(e => { const v = T[lang][e.dataset.i18n] ?? T.tr[e.dataset.i18n]; if (v != null) e.textContent = v });
+    $("lang").textContent = lang === "tr" ? "EN" : "TR";
+    renderProjects(); drawNet();
+    window.Game?.lang?.();
   }
+  $("lang").onclick = () => { lang = lang === "tr" ? "en" : "tr"; store.set("lang", lang); applyLang() };
 
-  function translateMetricLabel(label){
-    if(currentLang === 'tr') return label;
-    const map = {
-      'Ortalama Ödül': 'Average Reward',
-      'Medyan Ödül': 'Median Reward',
-      'Std Sapma': 'Std Dev',
-      'Minimum Ödül': 'Min Reward',
-      'Maksimum Ödül': 'Max Reward',
-      'En İyi Episode': 'Best Episode',
-      'En Kötü Episode': 'Worst Episode',
-      'Kategoriler': 'Categories',
-      'Scraping Yöntemi': 'Scraping Method',
-      'Frontend Fonksiyon': 'Frontend Functions',
-      'CSS Animasyon': 'CSS Animation',
-      'Başarı Oranı': 'Success Rate',
-      'Çeşitlilik': 'Diversity',
-      'Yanıt Hızı': 'Response Speed',
-      'Benzerlik': 'Similarity'
+  /* mobile menu */
+  $("menu").onclick = () => { const on = !$("links").classList.contains("show"); $("links").classList.toggle("show", on); $("menu").setAttribute("aria-expanded", on) };
+  $("links").querySelectorAll("a").forEach(a => a.addEventListener("click", () => { $("links").classList.remove("show"); $("menu").setAttribute("aria-expanded", false) }));
+
+  $("yr").textContent = new Date().getFullYear();
+
+  /* epsilon settle: scattered -> ordered */
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function scatter(els, spread, done) {
+    if (still || !els.length) { done?.(); return }
+    let s = 9; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const q = els.map(() => ({ dx: (R() - .5) * spread.x, dy: (R() - .5) * spread.y, a: (R() - .5) * 140 }));
+    const t0 = performance.now();
+    const f = now => {
+      const t = (now - t0) / 1000, e = Math.exp(-t / .7), eps = e < .004 ? 0 : e;
+      els.forEach((el, i) => { el.style.transform = eps ? `translate(${q[i].dx * eps}px,${q[i].dy * eps}px) rotate(${q[i].a * eps}deg)` : "" });
+      done?.(eps);
+      if (eps) requestAnimationFrame(f);
     };
-    return map[label] || label;
+    requestAnimationFrame(f);
   }
-
-  function projectCard(p){
-    const el = document.createElement('article');
-    el.className = 'project-card';
-    const title = localizeField(p.title);
-    const summary = localizeField(p.summary)||'';
-    el.innerHTML = `
-      <img class="project-thumb" src="${(p.images&&p.images[0])||'assets/placeholder.svg'}" alt="${title}"/>
-      <div class="project-body">
-        <h3 class="project-title">${title}</h3>
-        <p class="project-summary">${summary}</p>
-        <div class="chip-list">${(p.tags||[]).slice(0,4).map(t=>`<span class='chip'>${t}</span>`).join('')}</div>
-        <div class="project-actions">
-          <button class="btn outline" data-id="${p.id}">${t('btn.details')}</button>
-          ${p.links?.repo ? `<a class="btn tiny outline" href="${p.links.repo}" target="_blank" rel="noopener">${t('btn.source')}</a>` : ''}
-          ${p.links?.demo ? `<a class="btn tiny primary" href="${p.links.demo}" target="_blank" rel="noopener">${t('btn.demo')}</a>` : ''}
-        </div>
-      </div>`;
-    el.querySelector('button').addEventListener('click', (e)=>{ e.stopPropagation(); openModal(p); });
-    // Allow clicking anywhere except links/buttons to open modal
-    el.addEventListener('click', (e)=>{ const t = e.target.tagName; if(t!=='BUTTON' && t!=='A') openModal(p); });
-    // Ensure links don't trigger modal
-    el.querySelectorAll('a').forEach(a=> a.addEventListener('click', (e)=> e.stopPropagation()));
-    return el;
-  }
-
-  let chart;
-  let allProjects = [];
-  let caseIndex = -1;
-  function openModal(p){
-    const dlg = $('#projectModal');
-    const img = $('#modalImage');
-    const thumbs = $('#modalThumbs');
-    const title = $('#modalTitle');
-    const desc = $('#modalDesc');
-    const tags = $('#modalTags');
-    const links = $('#modalLinks');
-    const chartBox = $('.chart-box');
-
-  // Case study index + ghost background title
-  caseIndex = allProjects.findIndex(x=> x.id === p.id);
-  const idxEl = $('#caseIdx');
-  if(idxEl && allProjects.length){
-    idxEl.textContent = String(caseIndex + 1).padStart(2, '0') + ' / ' + String(allProjects.length).padStart(2, '0');
-  }
-  const ghost = $('#caseGhost');
-  if(ghost) ghost.textContent = localizeField(p.title) || '';
-
-  title.textContent = localizeField(p.title) || t('modal.titlePlaceholder');
-  desc.textContent = localizeField(p.description) || localizeField(p.summary) || t('modal.descPlaceholder');
-  img.src = (p.images && p.images[0]) || 'assets/placeholder.svg';
-
-    // Thumbs
-    thumbs.innerHTML = '';
-    (p.images||['assets/placeholder.svg']).forEach((src, i)=>{
-      const t = document.createElement('img');
-      t.src = src; t.alt = p.title + ' görsel ' + (i+1);
-      if(i===0) t.classList.add('active');
-      t.addEventListener('click', ()=>{
-        $$('.modal-thumbs img', thumbs).forEach(x=>x.classList.remove('active'));
-        t.classList.add('active');
-        img.src = src;
-      })
-      thumbs.appendChild(t);
-    });
-
-    // Tags
-    tags.innerHTML = (p.tags||[]).map(t=>`<span class='chip'>${t}</span>`).join('');
-
-    // Links
-    const parts = [];
-  if(p.links?.repo) parts.push(`<a class='btn outline' href='${p.links.repo}' target='_blank' rel='noopener'>${t('btn.source')}</a>`);
-  if(p.links?.demo) parts.push(`<a class='btn primary' href='${p.links.demo}' target='_blank' rel='noopener'>${t('btn.liveDemo')}</a>`);
-    links.innerHTML = parts.join(' ');
-
-    // Chart
-    if(chart){ chart.destroy(); chart = null; }
-    if(p.metrics && Object.keys(p.metrics).length){
-      chartBox.style.display = 'block';
-      const ctx = $('#modalChart');
-  const labels = Object.keys(p.metrics).map(translateMetricLabel);
-      const data = Object.values(p.metrics);
-      // Determine dynamic tick step for large ranges
-      const maxVal = Math.max(...data.map(v=> typeof v === 'number' ? v : Number(v)));
-      const ticks = { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') };
-      if(maxVal <= 200){ ticks.stepSize = 20; }
-
-      chart = new Chart(ctx, {
-        type: 'bar',
-        data: { labels, datasets: [{ label: t('chart.metrics'), data, backgroundColor: 'rgba(122, 162, 255, 0.55)', hoverBackgroundColor: 'rgba(192, 132, 252, 0.75)', borderRadius: 8, borderSkipped: false }] },
-        options: { responsive: true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true, ticks}} }
+  // hero name letters
+  const nm = $("name");
+  nm.querySelectorAll(".ln").forEach(l => { l.setAttribute("aria-hidden", "true"); l.innerHTML = [...l.textContent].map(c => `<span class="ch">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("") });
+  document.fonts.ready.then(() => scatter([...nm.querySelectorAll(".ch")], { x: innerWidth * .9, y: innerHeight * .9 }));
+  // pointer nudges the name letters (desktop only)
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches && !still) {
+    nm.addEventListener("pointermove", e => {
+      nm.querySelectorAll(".ch").forEach(c => {
+        const r = c.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        c.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1)";
+        c.style.transform = d < 90 ? `translateY(${-(90 - d) / 5}px) rotate(${(e.clientX - r.left - r.width / 2) / 6}deg)` : "";
       });
-    } else {
-      chartBox.style.display = 'none';
-    }
-
-    if(typeof dlg.showModal === 'function'){
-      if(!dlg.open) dlg.showModal();
-    } else dlg.setAttribute('open','');
-    dlg.scrollTop = 0; $('.modal-card.case')?.scrollTo?.(0, 0);
-    // Freeze page smooth-scroll behind the fullscreen case study
-    try{ window.__lenis?.stop(); }catch{}
-    // Staggered entrance for the case study content
-    if(window.gsap && !document.documentElement.classList.contains('motion-off')){
-      gsap.fromTo('#projectModal .case-inner > *',
-        { y: 36, opacity: 0 },
-        { y: 0, opacity: 1, stagger: .09, duration: .55, ease: 'power3.out', overwrite: 'auto', clearProps: 'transform,opacity' });
-    }
-  }
-
-  function closeModal(){
-    const dlg = $('#projectModal');
-    if(chart){ chart.destroy(); chart = null; }
-    try{ window.__lenis?.start(); }catch{}
-    dlg?.close?.();
-  }
-
-  function stepCase(dir){
-    if(!allProjects.length || caseIndex < 0) return;
-    const n = allProjects.length;
-    openModal(allProjects[(caseIndex + dir + n) % n]);
-  }
-
-  function initModal(){
-    const closeBtn = $('#projectModal .modal-close');
-    if(closeBtn){
-      closeBtn.addEventListener('click', closeModal);
-      closeBtn.setAttribute('aria-label', t('modal.close'));
-    }
-    $('#casePrev')?.addEventListener('click', ()=> stepCase(-1));
-    $('#caseNext')?.addEventListener('click', ()=> stepCase(1));
-    const dlg = $('#projectModal');
-    // Native Esc close fires 'close' directly — clean up there too
-    dlg?.addEventListener('close', ()=>{
-      if(chart){ chart.destroy(); chart = null; }
-      try{ window.__lenis?.start(); }catch{}
     });
-    document.addEventListener('keydown', (e)=>{
-      if(e.key==='Escape'){ closeModal(); }
-      if(dlg?.open && e.key==='ArrowRight'){ stepCase(1); }
-      if(dlg?.open && e.key==='ArrowLeft'){ stepCase(-1); }
-    });
+    nm.addEventListener("pointerleave", () => nm.querySelectorAll(".ch").forEach(c => c.style.transform = ""));
   }
+  // projects list settles once when it enters the screen
+  renderProjects();
+  const ev = $("ev");
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; io.disconnect();
+    scatter([...$("plist").querySelectorAll(".ew")], { x: Math.min(innerWidth, 900), y: 500 }, eps => { ev.textContent = (eps ?? 0).toFixed(3) });
+  }), { threshold: .25 });
+  io.observe($("projects"));
+  if (still) ev.textContent = "0.000";
 
-  async function initProjects(){
-    const grid = $('#projectGrid');
-    grid.innerHTML = '';
-    const projects = await loadProjects();
-    allProjects = projects;
-    if(!projects.length){
-      grid.innerHTML = `<p class="muted">${currentLang==='tr'?'Henüz proje eklenmedi.':'No projects yet.'}</p>`;
-      return;
-    }
-    projects.forEach(p=> grid.appendChild(projectCard(p)));
-  }
-
-  function initFooter(){ $('#year').textContent = new Date().getFullYear(); }
-
-  // Boot
-  document.addEventListener('DOMContentLoaded', ()=>{
-    const saved = (function(){ try{return localStorage.getItem('theme')||'dark'}catch{return 'dark'}})();
-    setTheme(saved);
-    $('#themeToggle').addEventListener('click', toggleTheme);
-    // language
-    $('#langToggle')?.addEventListener('click', toggleLanguage);
-    setLanguage(currentLang);
-    initNav();
-    initModal();
-    initFooter();
-  });
+  drawNet();
+  new ResizeObserver(() => drawNet()).observe($("net"));
+  if (lang !== "tr") applyLang();
 })();
